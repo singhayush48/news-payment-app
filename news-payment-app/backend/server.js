@@ -13,8 +13,29 @@ const limiter = rateLimit({
 });
 
 // Middleware
+// FRONTEND_URL can be a single origin or a comma-separated list, e.g.
+// "https://news-payment-app.vercel.app,https://yourdomain.com"
+const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:5173')
+  .split(',')
+  .map(o => o.trim())
+  .filter(Boolean)
+  .concat(['http://localhost:3000', 'http://localhost:5173']);
+
 app.use(cors({
-  origin: [process.env.FRONTEND_URL || 'http://localhost:5173', 'http://localhost:3000'],
+  origin: (origin, callback) => {
+    // No origin header = server-to-server / curl / health checks - allow it
+    if (!origin) return callback(null, true);
+
+    if (allowedOrigins.includes(origin)) return callback(null, true);
+
+    // Auto-allow this project's Vercel preview deployments
+    // (Vercel gives every push a new random-hash subdomain)
+    if (/^https:\/\/news-payment-app[\w-]*\.vercel\.app$/.test(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(new Error(`Not allowed by CORS: ${origin}`));
+  },
   credentials: true,
 }));
 app.use(express.json());
