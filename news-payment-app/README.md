@@ -2,6 +2,9 @@
 
 A full-stack mobile-first web application for managing newspaper subscription payments with Razorpay integration.
 
+
+WORKING LINK-
+https://news-payment-app-w6e8.vercel.app/login
 ## Tech Stack
 
 | Layer | Technology |
