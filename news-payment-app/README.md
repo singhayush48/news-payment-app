@@ -4,7 +4,7 @@ A full-stack mobile-first web application for managing newspaper subscription pa
 
 
 WORKING LINK-
-https://news-payment-app-w6e8.vercel.app/login
+(https://news-payment-app-w6e8.vercel.app/register)
 ## Tech Stack
 
 | Layer | Technology |
